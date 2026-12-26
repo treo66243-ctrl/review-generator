@@ -9,3 +9,7 @@
 - 하루 3회 무료
 - 입력한 리뷰는 서버로 전송되지 않고 브라우저 안에서만 처리
 - 복사 버튼으로 바로 붙여넣기
+
+만든 이의 다른 도구: [도파민 점집](https://treo66243-ctrl.github.io/dopamine-test/) — 재미로 가볍게 해보는 10문항 오락 테스트
+
+의견·다음 무료 샘플 투표: https://github.com/treo66243-ctrl/review-generator/discussions (GitHub 로그인 필요)
