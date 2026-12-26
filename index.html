@@ -303,25 +303,26 @@ var CATEGORIES = [
   { id: "etc",      label: "기타",      keywords: [] }
 ];
 
-// 업종별 핵심 단어: 카페는 음식→음료
+// 업종별 핵심 단어. 카페는 디저트 리뷰에도 어긋나지 않게 '메뉴'로 넓히고,
+// 배달전문점은 매장 방문을 전제하는 표현(매장 청결·대기·찾아주세요)을 주문 맥락으로 바꾼다.
 var INDUSTRY_WORD = {
-  "음식점":     { item: "음식", record: "주문 내역" },
-  "카페":       { item: "음료", record: "주문 내역" },
-  "배달전문점": { item: "음식", record: "주문 내역" }
+  "음식점":     { taste: "음식 맛", temp: "음식 온도", clean: "매장 청결",     wait: "대기 시간",     record: "주문 내역", revisit: "다음에 또 찾아주세요!" },
+  "카페":       { taste: "메뉴 맛", temp: "메뉴 온도", clean: "매장 청결",     wait: "대기 시간",     record: "주문 내역", revisit: "다음에 또 찾아주세요!" },
+  "배달전문점": { taste: "음식 맛", temp: "음식 온도", clean: "포장·위생 상태", wait: "조리·준비 시간", record: "주문 내역", revisit: "다음에도 믿고 주문해 주세요!" }
 };
 
 // 확인 블록에 들어가는 명사구
 function nounPhrase(catId, industry) {
-  var item = (INDUSTRY_WORD[industry] || INDUSTRY_WORD["음식점"]).item;
+  var word = INDUSTRY_WORD[industry] || INDUSTRY_WORD["음식점"];
   var map = {
-    taste: item + " 맛",
+    taste: word.taste,
     amount: "양",
     price: "가격",
     delivery: "배달 시간",
-    temp: item + " 온도",
-    clean: "매장 청결",
+    temp: word.temp,
+    clean: word.clean,
     staff: "응대",
-    wait: "대기 시간",
+    wait: word.wait,
     etc: "말씀하신 부분"
   };
   return map[catId] || "말씀하신 부분";
@@ -394,7 +395,7 @@ function generateAnswersV2(opts) {
     };
     closing = {
       polite: "다음에도 같은 맛으로 보답할 수 있도록 정성껏 준비하겠습니다.",
-      friendly: "다음에 또 찾아주세요!",
+      friendly: word.revisit,
       firm: "한결같은 품질로 준비하겠습니다."
     };
   } else if (stars === 3) {
@@ -498,7 +499,19 @@ function fallbackCopy(text) {
 
 if (typeof document !== "undefined") {
   var currentStars = null; // 미선택 상태. 고르지 않으면 생성 차단(1점 기본값으로 횟수 소모 방지)
-  var currentIndustry = "음식점";
+  // 업종은 차단까지는 하지 않되, 직접 고른 업종을 기억해 다음 방문에 복원한다.
+  // 예시 버튼·복원 같은 프로그램 변경은 저장하지 않아 기억이 오염되지 않는다.
+  var INDUSTRY_KEY = "review-gen-industry";
+  function loadIndustry() {
+    try {
+      var v = localStorage.getItem(INDUSTRY_KEY);
+      return INDUSTRY_WORD[v] ? v : "음식점";
+    } catch (e) { return "음식점"; }
+  }
+  function saveIndustry(v) {
+    try { localStorage.setItem(INDUSTRY_KEY, v); } catch (e) {}
+  }
+  var currentIndustry = loadIndustry();
   var selectedCats = [];
   var manualOverrides = {}; // 칩 id -> true/false. 타이핑으로 재감지해도 수동 선택 유지
   var prevSelection = null; // 예시 적용 전 별점·업종 스냅샷. 항목별 폐기는 undefined(별점 미선택 null과 구분)
@@ -699,6 +712,7 @@ if (typeof document !== "undefined") {
     b.addEventListener("click", function () {
       if (prevSelection) prevSelection.industry = undefined;
       setIndustry(b.getAttribute("data-v"));
+      saveIndustry(currentIndustry);
     });
   });
   industrySeg.addEventListener("keydown", function (e) {
@@ -712,6 +726,7 @@ if (typeof document !== "undefined") {
     e.preventDefault();
     if (prevSelection) prevSelection.industry = undefined;
     setIndustry(vals[n]);
+    saveIndustry(currentIndustry);
     industrySeg.children[n].focus();
   });
   setIndustry(currentIndustry);
