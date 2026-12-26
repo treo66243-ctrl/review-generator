@@ -10,6 +10,15 @@
 - 입력한 리뷰는 서버로 전송되지 않고 브라우저 안에서만 처리
 - 복사 버튼으로 바로 붙여넣기
 
+## 상황별 답글 예시 바로 보기
+
+상황별 페이지에서 가상 예시 리뷰, 올리기 전 확인할 것, 정중형·담백형 답글 예시(복사 버튼 포함)를 볼 수 있어요.
+
+- [악성 리뷰 답글 예시](https://treo66243-ctrl.github.io/review-generator/cases/bad-review.html)
+- [배달 지연·누락 리뷰 답글 예시](https://treo66243-ctrl.github.io/review-generator/cases/delivery-delay.html)
+- [맛·양 불만 리뷰 답글 예시](https://treo66243-ctrl.github.io/review-generator/cases/taste-portion.html)
+- [단골·칭찬 리뷰 감사 답글 예시](https://treo66243-ctrl.github.io/review-generator/cases/regular-thanks.html)
+
 만든 이의 다른 도구: [도파민 점집](https://treo66243-ctrl.github.io/dopamine-test/) — 재미로 가볍게 해보는 10문항 오락 테스트
 
 의견·다음 무료 샘플 투표: https://github.com/treo66243-ctrl/review-generator/discussions (GitHub 로그인 필요)
