@@ -8,6 +8,7 @@
 <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png">
 <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "사장님답글", "url": "https://treo66243-ctrl.github.io/review-generator/", "description": "별점과 고객 리뷰를 넣으면 정중형·친근형·단호형 답글 초안을 만들어 드려요. 하루 3회 무료, 입력한 리뷰는 브라우저 안에서만 처리돼요.", "applicationCategory": "BusinessApplication", "operatingSystem": "Web", "inLanguage": "ko", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "무료로 몇 번까지 쓸 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "하루 3회까지 무료로 답글 초안을 만들 수 있어요. 같은 입력으로 다시 만드는 경우에는 무료 횟수가 차감되지 않아요."}}, {"@type": "Question", "name": "입력한 리뷰가 서버로 전송되나요?", "acceptedAnswer": {"@type": "Answer", "text": "아니요. 입력한 리뷰는 서버로 전송되지 않고 이 브라우저 안에서만 처리돼요."}}, {"@type": "Question", "name": "문구팩은 지금 살 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "아직 판매 준비 중이라 지금은 구매할 수 없어요. 상황별 답변 130개를 담은 PDF로 출시 예정이에요."}}]}</script>
 <meta name="description" content="별점과 고객 리뷰를 넣으면 정중형·친근형·단호형 답글 초안을 만들어 드려요. 하루 3회 무료, 입력한 리뷰는 브라우저 안에서만 처리돼요.">
 <meta name="theme-color" content="#fff8ee">
 <meta property="og:type" content="website">
@@ -168,6 +169,19 @@
   .pack .pack-soon{display:inline-block;padding:12px 22px;background:rgba(255,255,255,.1);color:#e8ebf0;
     font-weight:700;font-size:.95rem;border-radius:13px}
   .pack.highlight{outline:3px solid var(--orange);outline-offset:4px}
+
+  /* ===== 예시·FAQ (정적 본문) ===== */
+  .faq-section{margin-top:34px}
+  .faq-section h2{font-size:1.25rem;font-weight:800;letter-spacing:-.02em;margin:0 0 6px}
+  .faq-section .lead{color:var(--muted);font-size:.93rem;line-height:1.6;margin:0 0 16px}
+  .ex-card{background:#fff;border:1.5px solid #f3e3cb;border-radius:20px;padding:18px 20px;margin-bottom:12px}
+  .ex-card h3{margin:0 0 8px;font-size:.98rem;font-weight:800}
+  .ex-card .review{color:var(--muted);font-size:.9rem;line-height:1.6;margin:0 0 10px}
+  .ex-card .reply{margin:0;font-size:.97rem;line-height:1.75}
+  .faq-item{border-top:1px solid #f0dfc6;padding:16px 2px}
+  .faq-item h3{margin:0 0 6px;font-size:.98rem;font-weight:800}
+  .faq-item p{margin:0;color:#5b5240;font-size:.94rem;line-height:1.7}
+  .faq-section .to-top{display:inline-block;margin-top:14px;color:var(--orange-dark);font-weight:800}
   footer{text-align:center;color:#b0a58f;font-size:.83rem;margin-top:30px}
 
   @media (max-width:430px){
@@ -283,6 +297,31 @@
     <!-- TODO: 크몽 승인 후 판매 링크가 정해지면 아래 안내를 a.pack-btn 링크로 교체하고 '출시 예정가' 표기를 확정 가격으로 바꾸세요. -->
     <div class="pack-soon">전체 PDF 팩은 판매 준비 중이에요</div>
   </div>
+
+  <section class="faq-section" aria-label="리뷰 답글 예시와 자주 묻는 질문">
+    <h2>별점별 리뷰 답글 예시</h2>
+    <p class="lead">아래는 이 생성기가 실제로 만드는 답글 초안이에요. 별점과 리뷰 내용을 넣으면 정중형·친근형·단호형 3가지 톤으로 한 번에 나와요.</p>
+    <article class="ex-card">
+      <h3>별점 1점 · 배달이 늦고 음식이 식었을 때 (정중형)</h3>
+      <p class="review">고객 리뷰 예시: “배달이 너무 늦었고 음식이 식어서 왔어요.”</p>
+      <p class="reply">기대에 미치지 못해 아쉽습니다. 리뷰 남겨주셔서 감사합니다. 말씀하신 배달 시간·음식 온도 부분은 내부 확인하겠습니다. 솔직하게 알려주셔서 감사합니다. 더 나은 모습으로 보답하겠습니다.</p>
+    </article>
+    <article class="ex-card">
+      <h3>별점 3점 · 양이 아쉬울 때 (친근형)</h3>
+      <p class="review">고객 리뷰 예시: “맛은 괜찮은데 양이 적어서 아쉬워요.”</p>
+      <p class="reply">솔직하게 남겨주셔서 감사해요. 양 때문에 아쉬우셨겠어요. 바로 살펴볼게요. 다음엔 더 만족하실 수 있게 준비할게요.</p>
+    </article>
+    <article class="ex-card">
+      <h3>별점 5점 · 칭찬 리뷰에 감사 답글 (친근형)</h3>
+      <p class="review">고객 리뷰 예시: “너무 맛있게 잘 먹었어요. 또 주문할게요!”</p>
+      <p class="reply">와, 좋은 리뷰 정말 감사해요! 맛있게 드셨다니 저희도 기분이 좋아요. 다음에도 믿고 주문해 주세요!</p>
+    </article>
+    <h2 style="margin-top:28px">자주 묻는 질문</h2>
+    <div class="faq-item"><h3>무료로 몇 번까지 쓸 수 있나요?</h3><p>하루 3회까지 무료로 답글 초안을 만들 수 있어요. 같은 입력으로 다시 만드는 경우에는 무료 횟수가 차감되지 않아요.</p></div>
+    <div class="faq-item"><h3>입력한 리뷰가 서버로 전송되나요?</h3><p>아니요. 입력한 리뷰는 서버로 전송되지 않고 이 브라우저 안에서만 처리돼요.</p></div>
+    <div class="faq-item"><h3>문구팩은 지금 살 수 있나요?</h3><p>아직 판매 준비 중이라 지금은 구매할 수 없어요. 상황별 답변 130개를 담은 PDF로 출시 예정이에요.</p></div>
+    <a class="to-top" href="#generateBtn">내 리뷰로 답글 초안 만들기 ↑</a>
+  </section>
 
   <footer>사장님답글 · 답변 문구는 매장 상황에 맞게 수정해서 사용하세요.</footer>
 </div>
