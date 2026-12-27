@@ -28,15 +28,23 @@
       var status = card ? card.querySelector('.copy-status') : null;
       if (!reply) return;
       var text = reply.textContent.trim();
-      function succeed() {
-        if (status) status.textContent = '';
-        btn.textContent = '✓ 복사 완료 — 붙여넣기 전 수정 확인';
+      // 성공·실패 모두 aria-live 상태줄로 알린다. 같은 문구 재복사 때도
+      // 읽히도록 먼저 비우고 짧게 늦춰 넣으며, 문구는 다음 클릭까지 남긴다.
+      function announce(msg, color) {
+        if (!status) return;
         clearTimeout(timer);
-        timer = setTimeout(function () { btn.textContent = '답글 복사'; }, 2500);
+        status.textContent = '';
+        timer = setTimeout(function () {
+          status.style.color = color;
+          status.textContent = msg;
+        }, 50);
+      }
+      function succeed() {
+        announce('✓ 복사 완료 — 붙여넣기 전 수정 확인', '#1e6b3a');
       }
       function fail() {
         selectReply(reply);
-        if (status) status.textContent = '자동 복사가 안 됐어요. 선택된 답글을 길게 눌러 복사해 주세요.';
+        announce('자동 복사가 안 됐어요. 선택된 답글을 길게 눌러 복사해 주세요.', '');
       }
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(text).then(succeed, function () {
