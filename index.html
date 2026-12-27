@@ -210,6 +210,9 @@
     .step{padding:20px 18px 22px}
     .row{flex-direction:column}
   }
+  @media (prefers-reduced-motion:reduce){
+    .star-btn svg,.chip,.seg button,button.generate{transition:none}
+  }
 </style>
 </head>
 <body>
@@ -906,6 +909,11 @@ if (typeof document !== "undefined") {
   }
   paintRemain();
 
+  // 움직임 줄이기 설정이면 부드러운 스크롤 대신 즉시 이동한다. 호출 때마다 읽어 설정 변경을 바로 반영한다.
+  function scrollBehavior() {
+    return (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) ? "auto" : "smooth";
+  }
+
   document.getElementById("generateBtn").addEventListener("click", function () {
     var box = document.getElementById("results");
     if (currentStars === null) {
@@ -913,13 +921,13 @@ if (typeof document !== "undefined") {
       starNote.style.display = "block";
       starNote.textContent = "별점을 먼저 골라 주세요. 무료 횟수는 그대로예요.";
       starRow.children[0].focus({ preventScroll: true });
-      starRow.scrollIntoView({ behavior: "smooth", block: "center" });
+      starRow.scrollIntoView({ behavior: scrollBehavior(), block: "center" });
       return;
     }
     if (!reviewEl.value.trim()) {
       showMaskedNote("리뷰 내용을 입력해 주세요. 무료 횟수는 그대로예요.", true);
       reviewEl.focus({ preventScroll: true });
-      reviewEl.scrollIntoView({ behavior: "smooth", block: "center" });
+      reviewEl.scrollIntoView({ behavior: scrollBehavior(), block: "center" });
       return;
     }
     var fingerprint = currentFingerprint();
@@ -929,7 +937,7 @@ if (typeof document !== "undefined") {
       sameNote.textContent = "입력이 같아 같은 답글이에요. 무료 횟수는 차감되지 않았어요.";
       sameNote.style.display = "block";
       announceResult("입력이 같아 같은 답글이에요. 무료 횟수는 차감되지 않았어요.");
-      box.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      box.scrollIntoView({ behavior: scrollBehavior(), block: "nearest" });
       return;
     }
     if (usedCount() >= LIMIT) {
@@ -943,7 +951,7 @@ if (typeof document !== "undefined") {
       limitNote.style.display = "block";
       document.getElementById("pack").classList.add("highlight");
       limitNote.focus({ preventScroll: true });
-      limitNote.scrollIntoView({ behavior: "smooth", block: "center" });
+      limitNote.scrollIntoView({ behavior: scrollBehavior(), block: "center" });
       return;
     }
     var answers = generateAnswersV2({
@@ -989,7 +997,7 @@ if (typeof document !== "undefined") {
     refreshStale();
     announceResult(currentStars + "점 리뷰 맞춤 답글 " + answers.length + "개가 생성됐어요.");
     paintRemain();
-    box.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    box.scrollIntoView({ behavior: scrollBehavior(), block: "nearest" });
   });
 }
 
