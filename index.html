@@ -214,6 +214,11 @@
   @media (prefers-reduced-motion:reduce){
     .star-btn svg,.chip,.seg button,button.generate{transition:none}
   }
+  @media (forced-colors:active){
+    a:focus-visible,button:focus-visible,summary:focus-visible,textarea:focus,.row input:focus{outline:3px solid CanvasText;outline-offset:3px;box-shadow:none}
+    .chip.on,.seg button.on,.star-btn.sel .pts{background:Highlight;color:HighlightText;border-color:Highlight;box-shadow:none}
+    .star-btn.on svg{fill:Highlight}
+  }
 </style>
 </head>
 <body>
