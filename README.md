@@ -1,4 +1,4 @@
-# 사장님답글 — 리뷰 답글 생성기
+# 별점 1점 리뷰, 싸우지 않고 이기는 답글 — 사장님 리뷰 답글 생성기
 
 사장님답글 생성기는 고객 리뷰에 맞는 답글 작성을 돕는 무료 웹 도구입니다.
 
@@ -18,6 +18,7 @@
 - [배달 지연·누락 리뷰 답글 예시](https://treo66243-ctrl.github.io/review-generator/cases/delivery-delay.html)
 - [맛·양 불만 리뷰 답글 예시](https://treo66243-ctrl.github.io/review-generator/cases/taste-portion.html)
 - [단골·칭찬 리뷰 감사 답글 예시](https://treo66243-ctrl.github.io/review-generator/cases/regular-thanks.html)
+- [음식에서 머리카락·이물질 나왔다는 리뷰 답글 예시](https://treo66243-ctrl.github.io/review-generator/cases/foreign-object.html)
 
 만든 이의 다른 도구: [도파민 점집](https://treo66243-ctrl.github.io/dopamine-test/) — 재미로 가볍게 해보는 10문항 오락 테스트
 
