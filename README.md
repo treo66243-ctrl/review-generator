@@ -23,3 +23,7 @@
 만든 이의 다른 도구: [도파민 점집](https://treo66243-ctrl.github.io/dopamine-test/) — 재미로 가볍게 해보는 10문항 오락 테스트
 
 의견·다음 무료 샘플 투표: https://github.com/treo66243-ctrl/review-generator/discussions (GitHub 로그인 필요)
+
+## 라이선스
+
+코드는 MIT 라이선스입니다. 다만 한국어 문구 콘텐츠(답글 템플릿·예시 문구·운세/테스트 문항과 이미지)는 MIT 적용 대상이 아니며 저작권이 저자에게 있습니다. 상업적 재사용은 허락 없이 하지 말아 주세요.
