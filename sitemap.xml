@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://treo66243-ctrl.github.io/review-generator/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://treo66243-ctrl.github.io/review-generator/</loc><lastmod>2026-12-30</lastmod></url>
   <url><loc>https://treo66243-ctrl.github.io/review-generator/cases/bad-review.html</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://treo66243-ctrl.github.io/review-generator/cases/delivery-delay.html</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://treo66243-ctrl.github.io/review-generator/cases/taste-portion.html</loc><lastmod>2026-12-29</lastmod></url>
@@ -16,4 +16,5 @@
   <url><loc>https://treo66243-ctrl.github.io/review-generator/cases/undercooked.html</loc><lastmod>2026-12-30</lastmod></url>
   <url><loc>https://treo66243-ctrl.github.io/review-generator/cases/cold-food.html</loc><lastmod>2026-12-30</lastmod></url>
   <url><loc>https://treo66243-ctrl.github.io/review-generator/cases/hygiene.html</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://treo66243-ctrl.github.io/review-generator/cases/price.html</loc><lastmod>2026-12-30</lastmod></url>
 </urlset>

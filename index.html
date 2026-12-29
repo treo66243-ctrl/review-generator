@@ -273,6 +273,7 @@
     </div>
     <p class="masked" id="maskedNote" role="status" aria-atomic="true"></p>
     <p class="masked" id="pasteNote" aria-live="polite"></p>
+    <p class="masked" id="prefillNote" role="status" aria-live="polite"></p>
     <div class="review-foot">
       <div class="chips" id="chips"></div>
       <span class="count" id="charCount">0 / 300</span>
@@ -360,6 +361,7 @@
       <a href="cases/undercooked.html">고기가 안 익었어요·덜 익음</a> ·
       <a href="cases/cold-food.html">음식이 다 식어서 왔어요</a> ·
       <a href="cases/hygiene.html">매장이 더럽다는 위생 지적</a> ·
+      <a href="cases/price.html">가격이 비싸다는 리뷰</a> ·
       <a href="cases/delivery-delay.html">배달 지연·누락</a> ·
       <a href="cases/taste-portion.html">맛·양 불만</a> ·
       <a href="cases/regular-thanks.html">단골·재주문 감사</a> ·
@@ -917,6 +919,67 @@ if (typeof document !== "undefined") {
     reviewEl.focus({ preventScroll: true });
     reviewEl.scrollIntoView({ block: "nearest" });
   });
+
+
+  // 사례 페이지에서 ?case= 로 들어오면 별점·예시 리뷰만 채운다.
+  // 자동 생성은 하지 않고, 채우기만으로는 무료 횟수가 차감되지 않는다.
+  var CASE_PREFILL = {
+    "bad-review":     { stars: 1, review: "사실과 다른 내용이 적혀 있어요. 이런 가게는 처음이에요." },
+    "star-only":      { stars: 1, review: "(내용 없이 별점 1점만 남긴 리뷰예요)" },
+    "missing-menu":   { stars: 1, review: "주문한 메뉴가 하나 빠져서 왔어요." },
+    "refund-request": { stars: 1, review: "환불해 주세요. 돈이 아까워요." },
+    "staff-rude":     { stars: 1, review: "직원이 너무 불친절했어요. 기분이 상했어요." },
+    "package-leak":   { stars: 1, review: "국물이 다 새서 포장이 터져 왔어요." },
+    "wrong-delivery": { stars: 1, review: "다른 음식이 왔어요. 주문한 메뉴가 아니에요." },
+    "stomach-ache":   { stars: 1, review: "먹고 나서 배탈이 났어요." },
+    "undercooked":    { stars: 1, review: "고기가 덜 익어서 왔어요." },
+    "cold-food":      { stars: 1, review: "음식이 다 식어서 왔어요." },
+    "hygiene":        { stars: 1, review: "매장이 더럽고 식기도 찝찝했어요." },
+    "delivery-delay": { stars: 1, review: "배달이 너무 늦게 왔어요." },
+    "taste-portion":  { stars: 2, review: "맛은 괜찮은데 양이 적고 가격이 비싸요." },
+    "regular-thanks": { stars: 5, review: "항상 맛있게 잘 먹고 있어요. 또 주문할게요!" },
+    "foreign-object": { stars: 1, review: "음식에서 머리카락이 나왔어요." },
+    "price":          { stars: 1, review: "매장에서 먹는 것보다 배달 가격이 너무 비싸요. 가격이 올랐나요?" }
+  };
+  var prefillState = null; // {stars, review} 예시 그대로인지 판단용
+  function refreshPrefillLabel() {
+    var btn = document.getElementById("generateBtn");
+    var unchanged = prefillState && currentStars === prefillState.stars && reviewEl.value === prefillState.review;
+    btn.textContent = unchanged ? "예시로 생성하기 (무료 1회 차감)" : "답글 초안 만들기";
+    if (prefillState && !unchanged) {
+      var note = document.getElementById("prefillNote");
+      note.style.display = "none"; note.textContent = "";
+    }
+  }
+  reviewEl.addEventListener("input", refreshPrefillLabel);
+  starRow.addEventListener("click", function () { setTimeout(refreshPrefillLabel, 0); });
+  starRow.addEventListener("keydown", function () { setTimeout(refreshPrefillLabel, 0); });
+  document.getElementById("clearBtn").addEventListener("click", function () {
+    prefillState = null;
+    var note = document.getElementById("prefillNote");
+    note.style.display = "none"; note.textContent = "";
+    refreshPrefillLabel();
+  });
+  (function applyCasePrefill() {
+    var params;
+    try { params = new URLSearchParams(window.location.search); } catch (e) { return; }
+    if (!params.has("case")) return;
+    var slug = params.get("case");
+    // 유효하든 아니든 주소에서 쿼리는 지운다(새로고침·공유 시 예시 재적용 방지).
+    try { window.history.replaceState(null, "", window.location.pathname + window.location.hash); } catch (e) {}
+    var preset = CASE_PREFILL[slug];
+    if (!preset) return; // 잘못된 case는 평소 화면 그대로
+    prevSelection = { stars: currentStars, industry: currentIndustry };
+    manualOverrides = {};
+    currentStars = preset.stars; paintStars();
+    reviewEl.value = preset.review;
+    reviewEl.dispatchEvent(new Event("input"));
+    prefillState = { stars: preset.stars, review: preset.review };
+    var note = document.getElementById("prefillNote");
+    note.textContent = "예시 리뷰를 채워 넣었어요. 실제 리뷰로 바꿔 쓰거나 × 버튼으로 지울 수 있어요. 채우기만 해서는 무료 횟수가 차감되지 않아요.";
+    note.style.display = "block";
+    refreshPrefillLabel();
+  })();
 
   // 무료 제한: 하루 3회 (localStorage)
   var LIMIT = 3;
