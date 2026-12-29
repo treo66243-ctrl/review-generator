@@ -369,6 +369,7 @@
       <a href="cases/burnt-food.html">음식이 탔어요</a> ·
       <a href="cases/spoiled-food.html">음식에서 상한 냄새가 나요</a> ·
       <a href="cases/review-event.html">리뷰 이벤트 서비스가 안 왔어요</a> ·
+      <a href="cases/coupon-not-applied.html">쿠폰이 적용 안 됐어요</a> ·
       <a href="cases/delivery-delay.html">배달 지연·누락</a> ·
       <a href="cases/taste-portion.html">맛·양 불만</a> ·
       <a href="cases/regular-thanks.html">단골·재주문 감사</a> ·
@@ -953,7 +954,8 @@ if (typeof document !== "undefined") {
     "request-ignored": { stars: 1, review: "덜 맵게 해달라고 적었는데 너무 맵고, 수저도 안 넣어주셨어요. 요청사항을 안 보시나요?" },
     "burnt-food":     { stars: 1, review: "고기가 새까맣게 탔고 탄 맛만 나요. 이걸 먹으라고 보낸 건가요?" },
     "spoiled-food":   { stars: 1, review: "반찬에서 쉰내가 나고 국도 신맛이 나요. 상한 음식 아닌가요?" },
-    "review-event":   { stars: 1, review: "리뷰 이벤트 참여한다고 적었는데 서비스가 안 왔어요." }
+    "review-event":   { stars: 1, review: "리뷰 이벤트 참여한다고 적었는데 서비스가 안 왔어요." },
+    "coupon-not-applied":   { stars: 1, review: "쿠폰 적용했는데 할인이 안 됐어요. 그냥 정가로 결제됐네요." }
   };
   var prefillState = null; // {stars, review} 예시 그대로인지 판단용
   function refreshPrefillLabel() {
