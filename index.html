@@ -367,6 +367,7 @@
       <a href="cases/reservation.html">예약했는데 자리가 없어요</a> ·
       <a href="cases/request-ignored.html">요청사항이 반영 안 됐어요</a> ·
       <a href="cases/burnt-food.html">음식이 탔어요</a> ·
+      <a href="cases/spoiled-food.html">음식에서 상한 냄새가 나요</a> ·
       <a href="cases/delivery-delay.html">배달 지연·누락</a> ·
       <a href="cases/taste-portion.html">맛·양 불만</a> ·
       <a href="cases/regular-thanks.html">단골·재주문 감사</a> ·
@@ -949,7 +950,8 @@ if (typeof document !== "undefined") {
     "order-cancel":   { stars: 1, review: "주문하고 한참 기다렸는데 갑자기 취소됐어요. 환불도 아직 안 됐네요." },
     "reservation":    { stars: 1, review: "예약하고 갔는데 자리가 없다고 한참 기다렸어요. 예약한 의미가 없네요." },
     "request-ignored": { stars: 1, review: "덜 맵게 해달라고 적었는데 너무 맵고, 수저도 안 넣어주셨어요. 요청사항을 안 보시나요?" },
-    "burnt-food":     { stars: 1, review: "고기가 새까맣게 탔고 탄 맛만 나요. 이걸 먹으라고 보낸 건가요?" }
+    "burnt-food":     { stars: 1, review: "고기가 새까맣게 탔고 탄 맛만 나요. 이걸 먹으라고 보낸 건가요?" },
+    "spoiled-food":   { stars: 1, review: "반찬에서 쉰내가 나고 국도 신맛이 나요. 상한 음식 아닌가요?" }
   };
   var prefillState = null; // {stars, review} 예시 그대로인지 판단용
   function refreshPrefillLabel() {
