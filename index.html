@@ -396,6 +396,7 @@
       <a href="cases/unvisited-review.html">방문하지 않은 것 같은 리뷰</a> ·
       <a href="cases/abusive-review.html">욕설 리뷰</a> ·
       <a href="cases/low-rating-only.html">글 없이 별점 1점만 준 리뷰</a> ·
+      <a href="cases/competitor-suspected-review.html">경쟁 업체가 쓴 것 같은·타 매장 비교 리뷰</a> ·
       <a href="cases/delivery-delay.html">배달 지연·누락</a> ·
       <a href="cases/taste-portion.html">맛·양 불만</a> ·
       <a href="cases/regular-thanks.html">단골·재주문 감사</a> ·
@@ -1007,7 +1008,8 @@ if (typeof document !== "undefined") {
     "inaccurate-review":   { stars: 1, review: "없는 메뉴를 시켰다고요? 여긴 그 메뉴 팔지도 않는데 리뷰가 이상해요." },
     "unvisited-review":   { stars: 1, review: "최악이에요. 다시는 안 갑니다." },
     "abusive-review":   { stars: 1, review: "최악이에요. 다시는 안 갑니다." },
-    "low-rating-only":   { stars: 1, review: "" }
+    "low-rating-only":   { stars: 1, review: "" },
+    "competitor-suspected-review":   { stars: 1, review: "옆 가게가 훨씬 나아요. 여기는 가지 마세요." }
   };
   var prefillState = null; // {stars, review} 예시 그대로인지 판단용
   function refreshPrefillLabel() {
