@@ -4,6 +4,8 @@
 
 ▶ 바로 쓰기: https://treo66243-ctrl.github.io/review-generator/
 
+▶ [낮은 별점·배달 지연·칭찬 등 리뷰 답글 예시 56개 보기 →](https://treo66243-ctrl.github.io/review-generator/cases/review-reply-examples.html)
+
 별점과 고객 리뷰를 입력하면 정중형·친근형·단호형 답글 초안을 만들어 드립니다. 음식점·카페·미용실 등 업종에 맞는 표현으로 다듬어, 배달앱·네이버 플레이스 리뷰 답글을 빠르게 준비할 수 있어요.
 
 - 하루 3회 무료
@@ -19,6 +21,7 @@
 - [맛·양 불만 리뷰 답글 예시](https://treo66243-ctrl.github.io/review-generator/cases/taste-portion.html)
 - [단골·칭찬 리뷰 감사 답글 예시](https://treo66243-ctrl.github.io/review-generator/cases/regular-thanks.html)
 - [음식에서 머리카락·이물질 나왔다는 리뷰 답글 예시](https://treo66243-ctrl.github.io/review-generator/cases/foreign-object.html)
+- [상황별 리뷰 답글 예시 56개 전체 보기 →](https://treo66243-ctrl.github.io/review-generator/cases/review-reply-examples.html)
 
 만든 이의 다른 도구: [도파민 점집](https://treo66243-ctrl.github.io/dopamine-test/) — 재미로 가볍게 해보는 10문항 오락 테스트
 
