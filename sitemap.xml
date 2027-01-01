@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://treo66243-ctrl.github.io/review-generator/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://treo66243-ctrl.github.io/review-generator/</loc><lastmod>2027-01-02</lastmod></url>
   <url><loc>https://treo66243-ctrl.github.io/review-generator/cases/bad-review.html</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://treo66243-ctrl.github.io/review-generator/cases/delivery-delay.html</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://treo66243-ctrl.github.io/review-generator/cases/taste-portion.html</loc><lastmod>2027-01-01</lastmod></url>
@@ -9,7 +9,7 @@
   <url><loc>https://treo66243-ctrl.github.io/review-generator/cases/star-only.html</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://treo66243-ctrl.github.io/review-generator/cases/missing-menu.html</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://treo66243-ctrl.github.io/review-generator/cases/refund-request.html</loc><lastmod>2027-01-01</lastmod></url>
-  <url><loc>https://treo66243-ctrl.github.io/review-generator/cases/staff-rude.html</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://treo66243-ctrl.github.io/review-generator/cases/staff-rude.html</loc><lastmod>2027-01-02</lastmod></url>
   <url><loc>https://treo66243-ctrl.github.io/review-generator/cases/package-leak.html</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://treo66243-ctrl.github.io/review-generator/cases/wrong-delivery.html</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://treo66243-ctrl.github.io/review-generator/cases/stomach-ache.html</loc><lastmod>2027-01-01</lastmod></url>
@@ -56,9 +56,9 @@
   <url><loc>https://treo66243-ctrl.github.io/review-generator/cases/exaggerated-review.html</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://treo66243-ctrl.github.io/review-generator/cases/repeated-review.html</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://treo66243-ctrl.github.io/review-generator/cases/other-store-photo.html</loc><lastmod>2027-01-01</lastmod></url>
-  <url><loc>https://treo66243-ctrl.github.io/review-generator/cases/legal-action-review.html</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://treo66243-ctrl.github.io/review-generator/cases/legal-action-review.html</loc><lastmod>2027-01-02</lastmod></url>
   <url><loc>https://treo66243-ctrl.github.io/review-generator/cases/sold-out.html</loc><lastmod>2027-01-01</lastmod></url>
-  <url><loc>https://treo66243-ctrl.github.io/review-generator/cases/review-reply-examples.html</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://treo66243-ctrl.github.io/review-generator/cases/review-reply-examples.html</loc><lastmod>2027-01-02</lastmod></url>
   <url><loc>https://treo66243-ctrl.github.io/review-generator/cases/card-payment.html</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://treo66243-ctrl.github.io/review-generator/cases/solo-dining.html</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://treo66243-ctrl.github.io/review-generator/cases/no-kids-zone.html</loc><lastmod>2027-01-01</lastmod></url>
@@ -83,4 +83,5 @@
   <url><loc>https://treo66243-ctrl.github.io/review-generator/cases/wrong-order.html</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://treo66243-ctrl.github.io/review-generator/cases/price-difference.html</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://treo66243-ctrl.github.io/review-generator/cases/spill-accident.html</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://treo66243-ctrl.github.io/review-generator/cases/alcohol-id-check.html</loc><lastmod>2027-01-02</lastmod></url>
 </urlset>
