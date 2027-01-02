@@ -39,6 +39,7 @@
 <p class="lead">급한 클레임(악성·위생·배달)부터 맛·가격 불만, 매장 이용 불편, 단골 감사, 미용실 시술 불만까지 상황별 답글 예시를 모았어요. 각 묶음 맨 위 대표 답글을 바로 복사해 쓰거나, 아래 사례를 눌러 상황별 예시 3가지와 피하면 좋은 표현을 확인하세요.</p>
 <nav class="card"><h2>상황별 바로가기</h2><p><a href="#claim">악성·사실과 다른 리뷰</a> · <a href="#hygiene">위생·건강 지적</a> · <a href="#delivery">배달 문제</a> · <a href="#taste">4. 맛·품질·가격 불만</a> · <a href="#visit">대기·자리·예약·응대</a> · <a href="#thanks">6. 칭찬·단골 감사</a> · <a href="#salon">미용실</a></p></nav>
 <noscript><p class="note">자바스크립트가 꺼져 있어 복사 버튼이 동작하지 않아요. 원하는 문구를 직접 선택해 복사해 주세요.</p></noscript>
+<section class="card" id="case-search-wrap" hidden><h2>내 상황 찾기</h2><p class="note">상황을 한두 단어로 적으면 아래 130개 중 맞는 것만 보여드려요.</p><label for="case-search">상황 검색</label><br><input id="case-search" type="search" placeholder="예: 배달 지연, 누락, 식어서" autocomplete="off" style="width:100%;padding:12px;border:1px solid #e5d9c3;border-radius:12px;font:inherit;margin-top:6px"><p class="note" id="case-search-status" role="status" aria-live="polite"></p><p class="note" id="case-search-empty" hidden>맞는 상황이 없어요. 단어를 줄이거나 다른 표현으로 적어 보세요. <button type="button" id="case-search-clear">전체 보기</button></p></section>
 <section class="card" id="claim"><h2>1. 급한 클레임 — 악성·사실과 다른 리뷰</h2>
 <p class="reply">남겨주신 내용 확인했습니다. 사실 확인이 필요한 부분이라, 이용하신 날짜와 내용을 매장 채널로 알려주시면 기록을 확인하고 답변드리겠습니다.</p><p class="copy-note">상대 표현을 되받아 쓰거나 삭제 요구·법적 조치 협박 문구는 공개 답글에 쓰지 마세요.</p>
 <button type="button" class="copy-btn">답글 복사</button><p class="copy-status" role="status" aria-live="polite"></p>
@@ -145,5 +146,41 @@
 만든 이의 다른 무료 도구: <a href="https://treo66243-ctrl.github.io/dopamine-test/" target="_blank" rel="noopener" aria-label="도파민 점집 (새 창에서 열림)">도파민 점집</a></footer>
 </div>
 <script src="../assets/copy-reply.js" defer></script>
+<script>
+(function(){
+var wrap=document.getElementById('case-search-wrap');
+var input=document.getElementById('case-search');
+var status=document.getElementById('case-search-status');
+var empty=document.getElementById('case-search-empty');
+var clearBtn=document.getElementById('case-search-clear');
+if(!wrap||!input||!status||!empty||!clearBtn)return;
+var sections=Array.prototype.slice.call(document.querySelectorAll('section.card[id]'));
+var items=[];
+sections.forEach(function(sec){
+  Array.prototype.forEach.call(sec.querySelectorAll('ul li'),function(li){
+    var a=li.querySelector('a[href$=".html"]');
+    if(a)items.push({li:li,sec:sec,text:a.textContent.replace(/\s+/g,'')});
+  });
+});
+if(items.length!==130)return;
+function apply(){
+  var tokens=input.value.trim().split(/\s+/).filter(Boolean).map(function(t){return t.replace(/\s+/g,'');});
+  var shown=0;
+  var visibleSec={};
+  items.forEach(function(it){
+    var ok=tokens.every(function(t){return it.text.indexOf(t)!==-1;});
+    it.li.hidden=!ok;
+    if(ok){shown++;visibleSec[it.sec.id]=true;}
+  });
+  sections.forEach(function(sec){sec.hidden=tokens.length>0&&!visibleSec[sec.id];});
+  status.textContent=tokens.length?('맞는 상황 '+shown+'개'):'';
+  empty.hidden=!(tokens.length&&shown===0);
+}
+input.addEventListener('input',function(e){if(e.isComposing)return;apply();});
+input.addEventListener('compositionend',apply);
+clearBtn.addEventListener('click',function(){input.value='';apply();input.focus();});
+wrap.hidden=false;
+})();
+</script>
 </body>
 </html>
