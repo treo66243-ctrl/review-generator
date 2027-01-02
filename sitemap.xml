@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://treo66243-ctrl.github.io/review-generator/</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://treo66243-ctrl.github.io/review-generator/</loc><lastmod>2027-01-03</lastmod></url>
   <url><loc>https://treo66243-ctrl.github.io/review-generator/cases/bad-review.html</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://treo66243-ctrl.github.io/review-generator/cases/delivery-delay.html</loc><lastmod>2027-01-02</lastmod></url>
   <url><loc>https://treo66243-ctrl.github.io/review-generator/cases/taste-portion.html</loc><lastmod>2027-01-02</lastmod></url>
@@ -14,7 +14,7 @@
   <url><loc>https://treo66243-ctrl.github.io/review-generator/cases/wrong-delivery.html</loc><lastmod>2027-01-02</lastmod></url>
   <url><loc>https://treo66243-ctrl.github.io/review-generator/cases/stomach-ache.html</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://treo66243-ctrl.github.io/review-generator/cases/undercooked.html</loc><lastmod>2027-01-02</lastmod></url>
-  <url><loc>https://treo66243-ctrl.github.io/review-generator/cases/cold-food.html</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://treo66243-ctrl.github.io/review-generator/cases/cold-food.html</loc><lastmod>2027-01-03</lastmod></url>
   <url><loc>https://treo66243-ctrl.github.io/review-generator/cases/hygiene.html</loc><lastmod>2027-01-02</lastmod></url>
   <url><loc>https://treo66243-ctrl.github.io/review-generator/cases/price.html</loc><lastmod>2027-01-02</lastmod></url>
   <url><loc>https://treo66243-ctrl.github.io/review-generator/cases/menu-photo.html</loc><lastmod>2027-01-02</lastmod></url>
@@ -58,7 +58,7 @@
   <url><loc>https://treo66243-ctrl.github.io/review-generator/cases/other-store-photo.html</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://treo66243-ctrl.github.io/review-generator/cases/legal-action-review.html</loc><lastmod>2027-01-02</lastmod></url>
   <url><loc>https://treo66243-ctrl.github.io/review-generator/cases/sold-out.html</loc><lastmod>2027-01-02</lastmod></url>
-  <url><loc>https://treo66243-ctrl.github.io/review-generator/cases/review-reply-examples.html</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://treo66243-ctrl.github.io/review-generator/cases/review-reply-examples.html</loc><lastmod>2027-01-03</lastmod></url>
   <url><loc>https://treo66243-ctrl.github.io/review-generator/cases/card-payment.html</loc><lastmod>2027-01-02</lastmod></url>
   <url><loc>https://treo66243-ctrl.github.io/review-generator/cases/solo-dining.html</loc><lastmod>2027-01-02</lastmod></url>
   <url><loc>https://treo66243-ctrl.github.io/review-generator/cases/no-kids-zone.html</loc><lastmod>2027-01-01</lastmod></url>
@@ -122,7 +122,7 @@
   <url><loc>https://treo66243-ctrl.github.io/review-generator/cases/fishy-smell.html</loc><lastmod>2027-01-02</lastmod></url>
   <url><loc>https://treo66243-ctrl.github.io/review-generator/cases/weak-drink.html</loc><lastmod>2027-01-02</lastmod></url>
   <url><loc>https://treo66243-ctrl.github.io/review-generator/cases/bitter-coffee.html</loc><lastmod>2027-01-02</lastmod></url>
-  <url><loc>https://treo66243-ctrl.github.io/review-generator/cases/lukewarm-drink.html</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://treo66243-ctrl.github.io/review-generator/cases/lukewarm-drink.html</loc><lastmod>2027-01-03</lastmod></url>
   <url><loc>https://treo66243-ctrl.github.io/review-generator/cases/dry-bread.html</loc><lastmod>2027-01-02</lastmod></url>
   <url><loc>https://treo66243-ctrl.github.io/review-generator/cases/little-sauce.html</loc><lastmod>2027-01-02</lastmod></url>
   <url><loc>https://treo66243-ctrl.github.io/review-generator/cases/too-much-sauce.html</loc><lastmod>2027-01-02</lastmod></url>
@@ -131,4 +131,5 @@
   <url><loc>https://treo66243-ctrl.github.io/review-generator/cases/mushy-rice.html</loc><lastmod>2027-01-02</lastmod></url>
   <url><loc>https://treo66243-ctrl.github.io/review-generator/cases/hard-noodles.html</loc><lastmod>2027-01-02</lastmod></url>
   <url><loc>https://treo66243-ctrl.github.io/review-generator/cases/sour-kimchi.html</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://treo66243-ctrl.github.io/review-generator/cases/too-hot-food.html</loc><lastmod>2027-01-03</lastmod></url>
 </urlset>
